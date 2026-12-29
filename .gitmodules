@@ -9,3 +9,7 @@
 	path = manip_drivers/Universal_Robots_ROS2_GZ_Simulation
 	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation.git
 	branch = humble
+[submodule "manip_drivers/kuka_robot_descriptions"]
+	path = manip_drivers/kuka_robot_descriptions
+	url = https://github.com/kroshu/kuka_robot_descriptions.git
+	branch = humble
