@@ -1,0 +1,11 @@
+[submodule "manip_drivers/kuka_drivers"]
+	path = manip_drivers/kuka_drivers
+	url = https://github.com/kroshu/kuka_drivers.git
+[submodule "manip_drivers/Universal_Robots_ROS2_Description"]
+	path = manip_drivers/Universal_Robots_ROS2_Description
+	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git
+	branch = humble
+[submodule "manip_drivers/Universal_Robots_ROS2_GZ_Simulation"]
+	path = manip_drivers/Universal_Robots_ROS2_GZ_Simulation
+	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation.git
+	branch = humble
