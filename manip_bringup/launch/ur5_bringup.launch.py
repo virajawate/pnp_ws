@@ -72,12 +72,12 @@ def generate_launch_description():
             ),
             DeclareLaunchArgument(
                 "description_package",
-                default_value="ur_description",
+                default_value="manip_extensions",
                 description="Package containing the robot description.",
             ),
             DeclareLaunchArgument(
                 "description_file",
-                default_value="ur.urdf.xacro",
+                default_value="gripper_one.urdf",
                 description="Robot URDF/Xacro description file.",
             ),
             DeclareLaunchArgument(
