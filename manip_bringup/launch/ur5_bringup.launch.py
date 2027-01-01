@@ -15,6 +15,11 @@ def generate_launch_description():
     moveit_config_package = LaunchConfiguration("moveit_config_package")
     moveit_config_file = LaunchConfiguration("moveit_config_file")
     prefix = LaunchConfiguration("prefix")
+    gazebo_gui = LaunchConfiguration("gazebo_gui")
+    world_file = LaunchConfiguration("world_file")
+    initial_x = LaunchConfiguration("initial_x")
+    initial_y = LaunchConfiguration("initial_y")
+    initial_z = LaunchConfiguration("initial_z")
 
     ur_sim_moveit_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -34,6 +39,11 @@ def generate_launch_description():
             "moveit_config_package": moveit_config_package,
             "moveit_config_file": moveit_config_file,
             "prefix": prefix,
+            "gazebo_gui": gazebo_gui,
+            "world_file": world_file,
+            "initial_x": initial_x,
+            "initial_y": initial_y,
+            "initial_z": initial_z,
         }.items(),
     )
 
@@ -84,6 +94,31 @@ def generate_launch_description():
                 "prefix",
                 default_value='""',
                 description="Prefix for the robot joint names.",
+            ),
+            DeclareLaunchArgument(
+                "gazebo_gui",
+                default_value="true",
+                description="Start Gazebo with its GUI.",
+            ),
+            DeclareLaunchArgument(
+                "world_file",
+                default_value="empty.sdf",
+                description="Gazebo world file.",
+            ),
+            DeclareLaunchArgument(
+                "initial_x",
+                default_value="0.0",
+                description="Initial UR robot x position.",
+            ),
+            DeclareLaunchArgument(
+                "initial_y",
+                default_value="0.0",
+                description="Initial UR robot y position.",
+            ),
+            DeclareLaunchArgument(
+                "initial_z",
+                default_value="0.0",
+                description="Initial UR robot z position.",
             ),
             ur_sim_moveit_launch,
         ]
