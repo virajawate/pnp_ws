@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="$(arg name)">
+  <xacro:arg name="name" default="ur" />
+  <xacro:arg name="tf_prefix" default="" />
+  <xacro:arg name="ur_type" default="ur5" />
+  <xacro:arg name="safety_limits" default="true" />
+  <xacro:arg name="safety_pos_margin" default="0.15" />
+  <xacro:arg name="safety_k_position" default="20" />
+  <xacro:arg name="sim_ignition" default="true" />
+  <xacro:arg name="simulation_controllers" default="" />
+
+  <xacro:include filename="$(find ur_description)/urdf/ur.urdf.xacro" />
+
+  <!-- RG6 mounting plate and simplified manipulator geometry -->
+  <link name="$(arg tf_prefix)rg6_mount">
+    <visual>
+      <origin xyz="0 0 0.010" rpy="0 0 0" />
+      <geometry>
+        <box size="0.090 0.090 0.020" />
+      </geometry>
+      <material name="rg6_dark_grey">
+        <color rgba="0.16 0.16 0.16 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.090 0.090 0.020" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.010" rpy="0 0 0" />
+      <mass value="0.150" />
+      <inertia ixx="0.000225" ixy="0" ixz="0"
+               iyy="0.000225" iyz="0" izz="0.000405" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)tool0-rg6_mount" type="fixed">
+    <parent link="$(arg tf_prefix)tool0" />
+    <child link="$(arg tf_prefix)rg6_mount" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg6_body">
+    <visual>
+      <origin xyz="0 0 0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120 0.100 0.110" />
+      </geometry>
+      <material name="rg6_grey">
+        <color rgba="0.38 0.38 0.38 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120 0.100 0.110" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.065" rpy="0 0 0" />
+      <mass value="1.100" />
+      <inertia ixx="0.00203" ixy="0" ixz="0"
+               iyy="0.00242" iyz="0" izz="0.00283" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)rg6_mount-rg6_body" type="fixed">
+    <parent link="$(arg tf_prefix)rg6_mount" />
+    <child link="$(arg tf_prefix)rg6_body" />
+    <origin xyz="0 0 0.020" rpy="0 0 0" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg6_left_finger">
+    <visual>
+      <origin xyz="0 0 0.055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.040 0.020 0.110" />
+      </geometry>
+      <material name="rg6_finger">
+        <color rgba="0.65 0.65 0.65 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.040 0.020 0.104" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.055" rpy="0 0 0" />
+      <mass value="0.100" />
+      <inertia ixx="0.000112" ixy="0" ixz="0"
+               iyy="0.000115" iyz="0" izz="0.000017" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)rg6_left_finger_joint" type="prismatic">
+    <parent link="$(arg tf_prefix)rg6_body" />
+    <child link="$(arg tf_prefix)rg6_left_finger" />
+    <origin xyz="0 0.050 0.120" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.040" upper="0.040" effort="100" velocity="0.100" />
+    <dynamics damping="1.0" friction="0.1" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg6_right_finger">
+    <visual>
+      <origin xyz="0 0 0.055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.040 0.020 0.110" />
+      </geometry>
+      <material name="rg6_finger">
+        <color rgba="0.65 0.65 0.65 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.040 0.020 0.104" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.055" rpy="0 0 0" />
+      <mass value="0.100" />
+      <inertia ixx="0.000112" ixy="0" ixz="0"
+               iyy="0.000115" iyz="0" izz="0.000017" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)rg6_right_finger_joint" type="prismatic">
+    <parent link="$(arg tf_prefix)rg6_body" />
+    <child link="$(arg tf_prefix)rg6_right_finger" />
+    <origin xyz="0 -0.050 0.120" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.040" upper="0.040" effort="100" velocity="0.100" />
+    <dynamics damping="1.0" friction="0.1" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg6_tcp" />
+  <joint name="$(arg tf_prefix)rg6_body-rg6_tcp" type="fixed">
+    <parent link="$(arg tf_prefix)rg6_body" />
+    <child link="$(arg tf_prefix)rg6_tcp" />
+    <origin xyz="0 0 0.230" rpy="0 0 0" />
+  </joint>
+</robot>
