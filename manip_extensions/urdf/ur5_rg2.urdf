@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="$(arg name)">
+  <xacro:arg name="name" default="ur" />
+  <xacro:arg name="tf_prefix" default="" />
+  <xacro:arg name="ur_type" default="ur5" />
+  <xacro:arg name="safety_limits" default="true" />
+  <xacro:arg name="safety_pos_margin" default="0.15" />
+  <xacro:arg name="safety_k_position" default="20" />
+  <xacro:arg name="sim_ignition" default="true" />
+  <xacro:arg name="simulation_controllers" default="" />
+
+  <xacro:property name="rg2_max_stroke" value="0.160" />
+  <xacro:property name="rg2_max_finger_travel" value="${rg2_max_stroke / 2.0}" />
+  <xacro:property name="rg2_finger_thickness" value="0.018" />
+
+  <xacro:include filename="$(find ur_description)/urdf/ur.urdf.xacro" />
+
+  <!-- Simplified RG2 geometry; the maximum opening between pads is 160 mm. -->
+  <link name="$(arg tf_prefix)rg2_mount">
+    <visual>
+      <origin xyz="0 0 0.010" rpy="0 0 0" />
+      <geometry>
+        <box size="0.090 0.090 0.020" />
+      </geometry>
+      <material name="rg2_mount_grey">
+        <color rgba="0.20 0.20 0.20 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.090 0.090 0.020" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.010" rpy="0 0 0" />
+      <mass value="0.150" />
+      <inertia ixx="0.000108" ixy="0" ixz="0"
+               iyy="0.000108" iyz="0" izz="0.000203" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)tool0-rg2_mount" type="fixed">
+    <parent link="$(arg tf_prefix)tool0" />
+    <child link="$(arg tf_prefix)rg2_mount" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg2_body">
+    <visual>
+      <origin xyz="0 0 0.040" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120 0.100 0.080" />
+      </geometry>
+      <material name="rg2_body_grey">
+        <color rgba="0.42 0.42 0.42 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.040" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120 0.100 0.074" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.040" rpy="0 0 0" />
+      <mass value="0.800" />
+      <inertia ixx="0.001093" ixy="0" ixz="0"
+               iyy="0.001387" iyz="0" izz="0.001627" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)rg2_mount-rg2_body" type="fixed">
+    <parent link="$(arg tf_prefix)rg2_mount" />
+    <child link="$(arg tf_prefix)rg2_body" />
+    <origin xyz="0 0 0.025" rpy="0 0 0" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg2_left_finger">
+    <visual>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <geometry>
+        <box size="0.030 ${rg2_finger_thickness} 0.120" />
+      </geometry>
+      <material name="rg2_finger_pad">
+        <color rgba="0.12 0.12 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <geometry>
+        <box size="0.030 ${rg2_finger_thickness} 0.114" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <mass value="0.080" />
+      <inertia ixx="0.000098" ixy="0" ixz="0"
+               iyy="0.000126" iyz="0" izz="0.000009" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)rg2_left_finger_joint" type="prismatic">
+    <parent link="$(arg tf_prefix)rg2_body" />
+    <child link="$(arg tf_prefix)rg2_left_finger" />
+    <origin xyz="0 ${rg2_finger_thickness / 2.0} 0.080" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="${rg2_max_finger_travel}" effort="40" velocity="0.100" />
+    <dynamics damping="1.0" friction="0.1" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg2_right_finger">
+    <visual>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <geometry>
+        <box size="0.030 ${rg2_finger_thickness} 0.120" />
+      </geometry>
+      <material name="rg2_finger_pad">
+        <color rgba="0.12 0.12 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <geometry>
+        <box size="0.030 ${rg2_finger_thickness} 0.114" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <mass value="0.080" />
+      <inertia ixx="0.000098" ixy="0" ixz="0"
+               iyy="0.000126" iyz="0" izz="0.000009" />
+    </inertial>
+  </link>
+  <joint name="$(arg tf_prefix)rg2_right_finger_joint" type="prismatic">
+    <parent link="$(arg tf_prefix)rg2_body" />
+    <child link="$(arg tf_prefix)rg2_right_finger" />
+    <origin xyz="0 -${rg2_finger_thickness / 2.0} 0.080" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="${rg2_max_finger_travel}" effort="40" velocity="0.100" />
+    <dynamics damping="1.0" friction="0.1" />
+    <mimic joint="$(arg tf_prefix)rg2_left_finger_joint" multiplier="1" offset="0" />
+  </joint>
+
+  <link name="$(arg tf_prefix)rg2_tcp" />
+  <joint name="$(arg tf_prefix)rg2_body-rg2_tcp" type="fixed">
+    <parent link="$(arg tf_prefix)rg2_body" />
+    <child link="$(arg tf_prefix)rg2_tcp" />
+    <origin xyz="0 0 0.200" rpy="0 0 0" />
+  </joint>
+</robot>
